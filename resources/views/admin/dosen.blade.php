@@ -10,7 +10,7 @@
 </head>
 <body>
     <h1>Halo ini adalah page Dosen</h1>
-    <a href="{{ route('admin.mahasiswa') }}">Ke Halaman mahasiswa</a>
+    <a href="{{ route('admin.mahasiswa', $n=90) }}">Ke Halaman mahasiswa</a>
 
     <ol>
         <li>{{ $dosen[0] }} - {{ $jurusan[0]}} - {{ $nilai[0]}}</li>

@@ -46,7 +46,7 @@ Route::get("/mahasiswa/{nilai?}", function ($nilai = 0) {
         return view("admin.dosen")
             ->with('dosen', $arrDosen)
             ->with('jurusan', $arrJurusan)
-            ->with('nilai', $arrNilai);
+            ->with('nilai', $arrNilai);   
     })->name("admin.dosen");
 });
 
