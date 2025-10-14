@@ -1,9 +1,15 @@
 <?php
 
+use App\Http\Controllers\MahasiswaController;
+use App\Http\Controllers\DosenController;
 use Illuminate\Support\Facades\Route;
 
+
+Route::get('/mhs/{nama}/{jurusan}', [MahasiswaController::class, 'index']);
+Route::get('/dosen', [DosenController::class, 'index']);
+
 Route::get('/', function () {
-    return view('welcome');
+    return redirect()->route('admin.mahasiswa', ['nilai' => 100]);
 });
 
 // Route::get('/mahasiswa', function(){
@@ -22,32 +28,8 @@ Route::get('/', function () {
 // Group Route
 // Group Route
 Route::prefix('admin')->group(function () {
-Route::get("/mahasiswa/{nilai?}", function ($nilai = 0) {
-    $arrMahasiswa = ["Risa Lestari", "Rudi", "Bambang", 'contoh@email.com', 'B27'];
-    $arrJurusan = ["Teknik Informatika", "Manajemen", "DKV"];
-    return view("admin.mahasiswa", [
-        "mahasiswa" => $arrMahasiswa,
-        "jurusan" => $arrJurusan,
-        "nilai" => $nilai
-    ]);
-})->name("admin.mahasiswa");
-
-    Route::get("/dosen", function () {
-        $arrDosen = [
-            "Reiner",
-            "Budi",
-            "Anto"
-        ];
-        $arrJurusan = [
-            "Teknik Informatika", "Manajemen", "DKV"
-        ];
-        $arrNilai = [10, 20, 30, 50];
-
-        return view("admin.dosen")
-            ->with('dosen', $arrDosen)
-            ->with('jurusan', $arrJurusan)
-            ->with('nilai', $arrNilai);   
-    })->name("admin.dosen");
+Route::get("/mahasiswa/{nilai?}", [MahasiswaController::class, 'home'])->name("admin.mahasiswa");
+Route::get("/dosen/{nilai?}", [DosenController::class, 'home'])->name("admin.dosen");
 });
 
 
